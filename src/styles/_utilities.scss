@@ -1,0 +1,9 @@
+// Petites règles que le Designer ne sait pas écrire.
+
+// Retours à la ligne réservés au desktop : sur mobile, le texte reprend son
+// passage à la ligne naturel. À poser dans Webflow : data-br="desktop".
+@media (max-width: 767px) {
+  [data-br="desktop"] br {
+    display: none;
+  }
+}

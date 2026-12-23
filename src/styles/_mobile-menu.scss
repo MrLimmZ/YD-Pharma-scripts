@@ -1,0 +1,8 @@
+// Menu mobile (src/components/mobile-menu.js)
+// L'ouverture est gérée par la classe .is-open (combo posé dans Webflow).
+// Ici : seulement l'anneau de focus clavier des boutons Menu / Close.
+.navbar_menu-button:focus-visible,
+.navbar_mobile a:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+}

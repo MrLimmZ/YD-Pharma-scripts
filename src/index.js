@@ -11,10 +11,12 @@
 import { onReady } from "./utils/on-ready.js";
 import { initCore } from "./core/core.js";
 import { initCollapses } from "./components/collapse.js";
+import { initMobileMenu } from "./components/mobile-menu.js";
 
 onReady(() => {
   initCore();
   initCollapses();
+  initMobileMenu();
 });
 
 console.log(`%c[YD Pharma] main.js — build ${__BUILD_DATE__}`, "color:#7dd3fc");
