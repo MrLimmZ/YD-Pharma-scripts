@@ -10,13 +10,29 @@
 
 import { onReady } from "./utils/on-ready.js";
 import { initCore } from "./core/core.js";
+import { initToc } from "./content/toc.js";
+import { initLegalToc } from "./content/legal-toc.js";
 import { initCollapses } from "./components/collapse.js";
 import { initMobileMenu } from "./components/mobile-menu.js";
+import { initHcpCountries } from "./components/hcp-countries.js";
+import { initSliders } from "./components/slider.js";
+import { initTabs } from "./components/tabs.js";
+import { initCopyLinks } from "./components/copy-link.js";
+import { initContactForms } from "./components/contact-form.js";
+import { initCookieSettings } from "./components/cookie-settings.js";
 
 onReady(() => {
   initCore();
+  initToc();
+  initLegalToc();
   initCollapses();
   initMobileMenu();
+  initHcpCountries();
+  initSliders();
+  initTabs();
+  initCopyLinks();
+  initContactForms();
+  initCookieSettings();
 });
 
 console.log(`%c[YD Pharma] main.js — build ${__BUILD_DATE__}`, "color:#7dd3fc");

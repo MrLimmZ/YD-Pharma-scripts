@@ -1,0 +1,65 @@
+// Navbar : page courante (Webflow pose .w--current sur le lien de la page ouverte).
+// Le Designer ne permet pas de styler cet état par l'API : règle gardée ici.
+.navbar_link.w--current {
+  color: var(--_theme---text--primary);
+
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -8px;
+    height: 2px;
+    background-color: var(--_theme---background--accent);
+  }
+}
+
+// Menu mobile : barre accent sous le lien de la page courante (Figma « Link/Menu row mobile »)
+.navbar_mobile-link.w--current {
+  border-bottom: 3px solid var(--_theme---background--accent);
+}
+
+// Menus déroulants desktop (Figma « Global/Menu dropdown »).
+// Structure native dans le Designer : .navbar_item[data-dropdown] > lien + .navbar_dropdown.
+// Le panneau est caché par sa classe Webflow ; il s'ouvre au survol et au focus clavier.
+// Aperçu dans le Designer : ajouter le combo « is-open » sur .navbar_dropdown.
+[data-dropdown]:hover > .navbar_dropdown,
+[data-dropdown]:focus-within > .navbar_dropdown {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+// Voile qui assombrit la page pendant qu'un menu est ouvert (surface/veil du Figma).
+// Il reste sous les éléments de la navbar (z-index -1 dans son contexte d'empilement).
+.navbar_component::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-color: rgba(0, 14, 50, 0.48);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 200ms ease;
+}
+
+.navbar_component:has([data-dropdown]:hover)::before,
+.navbar_component:has([data-dropdown]:focus-within)::before {
+  opacity: 1;
+}
+
+// Petits écrans desktop (992–1279 px) : le menu complet ne tient pas avec le sélecteur
+// de langue. On le masque ici (il reste dans le menu mobile et le footer).
+// Webflow n'a pas de breakpoint à 1280 sur ce site, d'où la règle dans le code.
+@media (min-width: 992px) and (max-width: 1279px) {
+  .navbar_actions .lang_component {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navbar_dropdown,
+  .navbar_component::before {
+    transition: none;
+  }
+}

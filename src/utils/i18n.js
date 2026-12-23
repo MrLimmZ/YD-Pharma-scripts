@@ -16,10 +16,16 @@ const DICT = {
   fr: {
     "menu.open": "Menu",
     "menu.close": "Fermer",
+    "copyLink.label": "Copier le lien",
+    "copyLink.done": "Lien copié",
+    "copyLink.error": "Copie impossible",
   },
   en: {
     "menu.open": "Menu",
     "menu.close": "Close",
+    "copyLink.label": "Copy link",
+    "copyLink.done": "Link copied",
+    "copyLink.error": "Could not copy",
   },
 };
 

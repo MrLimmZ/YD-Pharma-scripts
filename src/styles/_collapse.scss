@@ -12,3 +12,19 @@
 [data-collapse].is-open [data-collapse-content] {
   grid-template-rows: 1fr;
 }
+
+// Icône « + » : le trait vertical disparaît quand l'item est ouvert (« − »)
+[data-collapse-icon-v] {
+  transition: opacity 0.2s ease;
+}
+
+[data-collapse].is-open [data-collapse-icon-v] {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-collapse-content],
+  [data-collapse-icon-v] {
+    transition: none;
+  }
+}

@@ -7,3 +7,8 @@
     display: none;
   }
 }
+
+// L'attribut hidden posé par le JS doit gagner sur le display des classes Webflow
+[hidden] {
+  display: none !important;
+}

@@ -1,0 +1,79 @@
+// Contenu riche des articles (template News, classe Webflow .news-article_rich-text).
+// Les enfants générés par le CMS (h2, p, ul, blockquote, figure) ne se stylent
+// pas par l'API Webflow : règles gardées ici, valeurs reliées aux variables.
+
+// La couleur et la taille du texte courant sont réglées sur la classe dans Webflow.
+.news-article_rich-text {
+  > *:first-child {
+    margin-top: 0;
+  }
+
+  // Premier paragraphe en chapeau (style Lead du Figma)
+  > p:first-of-type {
+    font-size: var(--_typography---lead--size);
+    line-height: var(--_typography---lead--line-height);
+    color: var(--_theme---text--primary);
+  }
+
+  p {
+    margin: 0 0 16px;
+  }
+
+  h2 {
+    margin: 48px 0 16px;
+    font-size: var(--_typography---h3--size);
+    line-height: var(--_typography---h3--line-height);
+    font-weight: 500;
+    color: var(--_theme---text--primary);
+    // Laisse de l'air au-dessus du titre quand on y arrive par le sommaire
+    scroll-margin-top: 32px;
+  }
+
+  ul {
+    margin: 0 0 16px;
+    padding-left: 24px;
+    list-style: none;
+
+    li {
+      position: relative;
+      margin-bottom: 8px;
+
+      &::before {
+        content: "·";
+        position: absolute;
+        left: -16px;
+        font-weight: 700;
+      }
+    }
+  }
+
+  blockquote {
+    margin: 48px 0;
+    padding: 0 0 0 24px;
+    border-left: 4px solid var(--_theme---background--accent);
+    font-size: var(--_typography---h3--size);
+    line-height: var(--_typography---h3--line-height);
+    color: var(--_theme---text--primary);
+
+    // Légende de la citation (auteur, rôle)
+    cite,
+    figcaption,
+    p:last-child:not(:first-child) {
+      display: block;
+      margin-top: 16px;
+      font-size: var(--_typography---ui--size);
+      line-height: var(--_typography---ui--line-height);
+      font-style: normal;
+      color: var(--_theme---text--secondary);
+    }
+  }
+
+  figure {
+    margin: 48px 0;
+  }
+
+  img,
+  figure img {
+    border-radius: var(--_size---radius--16);
+  }
+}
