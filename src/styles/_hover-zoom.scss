@@ -1,21 +1,26 @@
-// Zoom de la photo au survol d'une carte (src/components/hover-zoom.js).
-// scale 1.06 + clip-path rogné de (1 - 1/1.06) / 2 = 2.83 % par côté : la boîte
-// visible reste la même. L'arrondi du clip est divisé par 1.06 pour rester
-// identique une fois agrandi. Même courbe que les autres survols du site.
-$zoom: 1.06;
-$ease: cubic-bezier(0.25, 1, 0.5, 1);
-
+// Zoom de la photo au survol d'une carte.
+//
+// STRUCTURE (attribut posé dans Webflow) :
+//   [data-hover-zoom]          carte survolée (carte article .news-card, carte
+//                              équipe .about-team_card, « Latest news » de la Home)
+//     cadre (overflow hidden)  porte la taille et les arrondis : .news-card_image,
+//                              .about-team_portrait, .home-hero_news-media
+//       img                    photo (.image-fill : remplit le cadre), elle zoome
+//
+// Le cadre ne bouge pas, seule la photo grandit à l'intérieur.
+// Seulement à la souris, rien si prefers-reduced-motion.
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   [data-hover-zoom] img {
-    clip-path: inset(0 round var(--hover-zoom-r, 0px));
-    transition:
-      transform 900ms $ease,
-      clip-path 900ms $ease;
+    transition: transform 900ms cubic-bezier(0.25, 1, 0.5, 1);
+  }
+
+  // Safari : garde les coins arrondis du cadre pendant le zoom
+  [data-hover-zoom] :has(> img) {
+    isolation: isolate;
   }
 
   [data-hover-zoom]:hover img,
   [data-hover-zoom]:focus-visible img {
-    transform: scale($zoom);
-    clip-path: inset(2.83% round calc(var(--hover-zoom-r, 0px) / #{$zoom}));
+    transform: scale(1.06);
   }
 }

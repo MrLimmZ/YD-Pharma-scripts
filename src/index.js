@@ -22,7 +22,6 @@ import { initCopyLinks } from "./components/copy-link.js";
 import { initContactForms } from "./components/contact-form.js";
 import { initCookieSettings } from "./components/cookie-settings.js";
 import { initTilts } from "./components/tilt.js";
-import { initHoverZooms } from "./components/hover-zoom.js";
 import { initFlexHovers } from "./components/flex-hover.js";
 import { initReveals } from "./animations/reveal.js";
 import { initCountUps } from "./animations/count-up.js";
@@ -42,7 +41,6 @@ onReady(() => {
   initContactForms();
   initCookieSettings();
   initTilts();
-  initHoverZooms();
   initFlexHovers();
   initReveals();
   initCountUps(); // après initReveals : se cale sur l'apparition des chiffres
