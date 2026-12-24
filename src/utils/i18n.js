@@ -19,6 +19,7 @@ const DICT = {
     "copyLink.label": "Copier le lien",
     "copyLink.done": "Lien copié",
     "copyLink.error": "Copie impossible",
+    "skipLink.label": "Aller au contenu",
   },
   en: {
     "menu.open": "Menu",
@@ -26,6 +27,7 @@ const DICT = {
     "copyLink.label": "Copy link",
     "copyLink.done": "Link copied",
     "copyLink.error": "Could not copy",
+    "skipLink.label": "Skip to content",
   },
 };
 

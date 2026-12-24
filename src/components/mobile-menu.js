@@ -48,8 +48,27 @@ export function initMobileMenu(root = document) {
     if (restoreFocus) openBtn.focus();
   }
 
-  openBtn.addEventListener("click", open);
-  closeBtn?.addEventListener("click", () => close());
+  // Les boutons sont des liens href="#" dans Webflow : on leur donne le rôle
+  // et le clavier d'un vrai bouton (Espace), sans saut en haut de page
+  [openBtn, closeBtn].forEach((btn) => {
+    if (!btn || btn.tagName !== "A") return;
+    btn.setAttribute("role", "button");
+    btn.addEventListener("keydown", (e) => {
+      if (e.key === " ") {
+        e.preventDefault();
+        btn.click();
+      }
+    });
+  });
+
+  openBtn.addEventListener("click", (e) => {
+    e.preventDefault();
+    open();
+  });
+  closeBtn?.addEventListener("click", (e) => {
+    e.preventDefault();
+    close();
+  });
 
   // Un lien du panneau ferme le menu (ancres de la même page comprises)
   panel.addEventListener("click", (e) => {

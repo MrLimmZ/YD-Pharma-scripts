@@ -26,9 +26,13 @@ import { initFlexHovers } from "./components/flex-hover.js";
 import { initReveals } from "./animations/reveal.js";
 import { initCountUps } from "./animations/count-up.js";
 import { initParallax } from "./animations/parallax.js";
+import { initSkipLink } from "./components/skip-link.js";
+import { initStructuredData } from "./schema/structured-data.js";
 
 onReady(() => {
   initCore();
+  initSkipLink();
+  initStructuredData(); // lit le contenu brut, avant les transformations
   initToc();
   initLegalToc();
   initCollapses();

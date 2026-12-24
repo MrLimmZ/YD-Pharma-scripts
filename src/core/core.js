@@ -46,6 +46,9 @@ function scrollToHash(hash, { instant = false } = {}) {
     const top = target.getBoundingClientRect().top + window.scrollY + offset;
     window.scrollTo({ top, behavior: instant ? "auto" : "smooth" });
   }
+  // Accessibilité : une cible avec tabindex (ex. <main> du lien d'évitement)
+  // reçoit le focus, le Tab suivant part donc de là
+  if (target.hasAttribute("tabindex")) target.focus({ preventScroll: true });
   return true;
 }
 
