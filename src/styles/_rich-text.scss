@@ -26,7 +26,8 @@
     font-weight: 500;
     color: var(--_theme---text--primary);
     // Laisse de l'air au-dessus du titre quand on y arrive par le sommaire
-    scroll-margin-top: 32px;
+    // (la navbar fixe fait 16 + 88 px de haut)
+    scroll-margin-top: 120px;
   }
 
   ul {

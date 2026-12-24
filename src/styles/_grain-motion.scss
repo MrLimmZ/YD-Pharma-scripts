@@ -1,0 +1,83 @@
+// src/styles/_grain-motion.scss — dérive lente des fonds grain des cartes
+// (Facility Card…). Les fonds recadrés (data-grain-crop, voir _grain-crops.scss)
+// restent fixes.
+// Le dégradé (::before) est un peu agrandi puis glisse, tourne et respire
+// doucement en aller-retour : seul transform est animé, donc fluide (GPU).
+// Fichier séparé de _grain.scss, qui est régénéré par scripts/grain/gen.py.
+
+[data-grain]:not([data-grain-crop])::before {
+  transform: scale(1.18);
+  will-change: transform;
+  animation: grain-drift 22s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate;
+}
+
+// Chaque variante démarre ailleurs dans la boucle : les 3 cartes ne bougent
+// pas en même temps
+[data-grain="dark-a"]:not([data-grain-crop])::before {
+  animation-delay: -9s;
+  animation-duration: 26s;
+}
+[data-grain="light-b"]:not([data-grain-crop])::before {
+  animation-delay: -17s;
+  animation-duration: 24s;
+}
+
+@keyframes grain-drift {
+  0% {
+    transform: scale(1.18) translate3d(-3%, -2%, 0) rotate(-2deg);
+  }
+  50% {
+    transform: scale(1.24) translate3d(1.5%, 2.5%, 0) rotate(1deg);
+  }
+  100% {
+    transform: scale(1.18) translate3d(3%, -1.5%, 0) rotate(2.5deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-grain]:not([data-grain-crop])::before {
+    animation: none;
+  }
+}
+
+// Footer (data-grain-crop="footer") : la lumière bleu clair glisse de gauche à
+// droite puis revient, très lentement. Le dégradé est zoomé de 20 % autour du
+// milieu vertical du footer (80 % de la hauteur du ::before, voir le recadrage
+// dans _grain.scss) : le cadrage vertical de la maquette ne bouge pas.
+[data-grain-crop="footer"]::before {
+  transform-origin: 50% 80%;
+  will-change: transform;
+  animation: grain-sweep 18s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate;
+}
+
+@keyframes grain-sweep {
+  from {
+    transform: translateX(-8%) scale(1.2);
+  }
+  to {
+    transform: translateX(8%) scale(1.2);
+  }
+}
+
+// Mobile : le dégradé fait déjà 250 % de large, on le fait glisser sans zoom
+// (un zoom décalerait la partie claire derrière le texte blanc)
+@media (max-width: 767px) {
+  [data-grain-crop="footer"]::before {
+    animation-name: grain-sweep-mobile;
+  }
+}
+
+@keyframes grain-sweep-mobile {
+  from {
+    transform: translateX(-10%);
+  }
+  to {
+    transform: translateX(10%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-grain-crop="footer"]::before {
+    animation: none;
+  }
+}

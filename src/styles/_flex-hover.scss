@@ -1,0 +1,10 @@
+// Rangée de cartes qui s'élargissent au survol (src/components/flex-hover.js)
+[data-flex-hover] > * {
+  transition: flex-grow 800ms cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-flex-hover] > * {
+    transition: none;
+  }
+}

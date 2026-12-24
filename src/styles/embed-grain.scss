@@ -1,0 +1,10 @@
+// src/styles/embed-grain.scss — fonds grain seuls, collés dans un embed DANS le
+// composant Facility Card (élément bg_image).
+// Pourquoi : le canvas d'un composant n'affiche pas l'embed Global Styles de la
+// page ; avec cet embed, le fond se voit aussi quand on édite le composant.
+// Le build écrit webflow/grain-styles-embed.html : le recoller après chaque
+// modification de _grain.scss.
+
+@use "grain";
+@use "grain-crops";
+@use "grain-motion";

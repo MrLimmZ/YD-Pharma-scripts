@@ -8,7 +8,7 @@ Toujours répondre à Axel en français. Commentaires de code en français, simp
   (fichiers générés : ne jamais les modifier à la main).
 - Webflow charge ces fichiers depuis jsDelivr (`MrLimmZ/YD-Pharma-scripts`), via le chargeur collé
   dans Site settings → Custom code (voir `webflow/head-code.html` et `footer-code.html`).
-- `npm run dev` : serveur local :3000 + proxy :3001 + tunnel Cloudflare
+- `npm run dev` : serveur local :4710 + proxy :4711 (ports partagés avec RockFi, le tunnel pointe sur 4711) + tunnel Cloudflare
   (`https://dev.michelaxel.fr`), rechargement auto de la page staging à chaque sauvegarde.
 - `npm run deploy` : build, `version.json`, tag `vX.Y.Z`, push, purge et vérification
   jsDelivr. Ne déployer que si Axel le demande.

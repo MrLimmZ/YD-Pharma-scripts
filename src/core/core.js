@@ -6,7 +6,8 @@ import { prefersReducedMotion } from "../utils/motion.js";
 const SMOOTH_SCROLL_ENABLED = false;
 
 // Élément fixe en haut de page dont on tient compte pour le scroll vers une ancre.
-const NAV_SELECTOR = ".nav_fixed";
+const NAV_SELECTOR = "[data-navbar]";
+const ANCHOR_GAP = 16; // px d'air entre la navbar et la cible
 
 const ANCHOR_DURATION = 2; // secondes
 const HASH_LOAD_DELAY = 400; // ms avant le scroll animé à l'arrivée avec un #hash
@@ -16,8 +17,10 @@ let lenisInstance = null;
 const easeInOutCubic = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 
 function getAnchorOffset() {
+  // La navbar flotte à 16 px du haut : on prend son bas, pas seulement sa hauteur
   const nav = document.querySelector(NAV_SELECTOR);
-  return nav ? -nav.getBoundingClientRect().height : 0;
+  if (!nav || getComputedStyle(nav).position !== "fixed") return 0;
+  return -(nav.getBoundingClientRect().bottom + ANCHOR_GAP);
 }
 
 function scrollToHash(hash, { instant = false } = {}) {

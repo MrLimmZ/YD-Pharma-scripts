@@ -1,9 +1,9 @@
-// scripts/dev-proxy.js — proxy :3001 -> esbuild :3000, cible du tunnel Cloudflare.
+// scripts/dev-proxy.js — proxy :4711 -> esbuild :4710, cible du tunnel Cloudflare.
 
 const http = require("http");
 
-const TARGET_PORT = 3000;
-const PROXY_PORT = 3001;
+const TARGET_PORT = 4710;
+const PROXY_PORT = 4711;
 
 http
   .createServer((req, res) => {

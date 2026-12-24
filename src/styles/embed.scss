@@ -1,0 +1,12 @@
+// src/styles/embed.scss — CSS collé dans Webflow (composant Global Styles, embed
+// en haut de chaque page), PAS dans main.css.
+// Pourquoi : ces styles dessinent des fonds et des bordures visibles dès le
+// premier rendu. Dans l'embed, ils arrivent avec le HTML (pas de flash en
+// attendant main.css) et s'affichent aussi dans le Designer.
+// Le build écrit webflow/global-styles-embed.html : le recoller dans l'embed
+// après chaque modification de ces partiels.
+
+@use "glass";
+@use "grain";
+@use "grain-crops";
+@use "grain-motion";

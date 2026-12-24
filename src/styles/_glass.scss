@@ -1,0 +1,66 @@
+// Bordure en dégradé des boutons « verre » (Contact de la navbar, CTA sur photo,
+// bouton burger mobile). Webflow ne sait pas faire de bordure en dégradé : on rend
+// la bordure native transparente (elle garde sa place de 0.5px) et on dessine le
+// dégradé dans un ::before, découpé en anneau par un masque.
+// Au survol, l'angle du dégradé tourne (le reflet glisse autour du bouton)
+// et la bordure s'éclaircit.
+
+// Angle animable : sans @property, le navigateur ne sait pas interpoler un dégradé
+@property --glass-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 135deg;
+}
+@property --glass-boost {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+.button.is-glass,
+.navbar_menu-button {
+  position: relative;
+  border-color: transparent;
+}
+
+.button.is-glass::before,
+.navbar_menu-button::before {
+  content: "";
+  position: absolute;
+  inset: -0.5px; // recouvre la bordure native
+  padding: 0.5px; // épaisseur de l'anneau
+  border-radius: inherit;
+  // Reflet clair en haut à gauche, presque invisible au milieu, rappel en bas à droite
+  background: linear-gradient(
+    var(--glass-angle),
+    rgba(255, 255, 255, calc(0.8 + 0.2 * var(--glass-boost))) 0%,
+    rgba(255, 255, 255, calc(0.25 + 0.2 * var(--glass-boost))) 35%,
+    rgba(255, 255, 255, calc(0.08 + 0.12 * var(--glass-boost))) 60%,
+    rgba(255, 255, 255, calc(0.45 + 0.3 * var(--glass-boost))) 100%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+  pointer-events: none;
+  transition:
+    --glass-angle 1400ms cubic-bezier(0.45, 0, 0.2, 1),
+    --glass-boost 800ms ease;
+}
+
+.button.is-glass:hover::before,
+.button.is-glass:focus-visible::before,
+.navbar_menu-button:hover::before {
+  --glass-angle: 315deg;
+  --glass-boost: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button.is-glass::before,
+  .navbar_menu-button::before {
+    transition: none;
+  }
+}

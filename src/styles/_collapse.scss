@@ -13,6 +13,18 @@
   grid-template-rows: 1fr;
 }
 
+// Photo de fond d'une carte qui s'ouvre (image avec data-collapse-state,
+// ex. « Why YD Pharma » de Partners). Collée à toute la carte, elle était
+// redimensionnée à chaque image pendant l'ouverture (la carte grandit) : la
+// photo était recalculée en continu, d'où les saccades. Ancrée en bas avec la
+// hauteur de la carte ouverte, elle ne bouge plus ; la carte la recadre.
+// will-change garde la photo prête même tant qu'elle est invisible.
+[data-collapse] > img[data-collapse-state] {
+  top: auto;
+  height: max(100%, var(--collapse-media-h, 20rem));
+  will-change: opacity;
+}
+
 // Icône « + » : le trait vertical disparaît quand l'item est ouvert (« − »)
 [data-collapse-icon-v] {
   transition: opacity 0.2s ease;

@@ -1,0 +1,21 @@
+// Zoom de la photo au survol d'une carte (src/components/hover-zoom.js).
+// scale 1.06 + clip-path rogné de (1 - 1/1.06) / 2 = 2.83 % par côté : la boîte
+// visible reste la même. L'arrondi du clip est divisé par 1.06 pour rester
+// identique une fois agrandi. Même courbe que les autres survols du site.
+$zoom: 1.06;
+$ease: cubic-bezier(0.25, 1, 0.5, 1);
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  [data-hover-zoom] img {
+    clip-path: inset(0 round var(--hover-zoom-r, 0px));
+    transition:
+      transform 900ms $ease,
+      clip-path 900ms $ease;
+  }
+
+  [data-hover-zoom]:hover img,
+  [data-hover-zoom]:focus-visible img {
+    transform: scale($zoom);
+    clip-path: inset(2.83% round calc(var(--hover-zoom-r, 0px) / #{$zoom}));
+  }
+}

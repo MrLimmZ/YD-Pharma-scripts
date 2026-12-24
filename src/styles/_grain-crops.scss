@@ -1,0 +1,115 @@
+// src/styles/_grain-crops.scss — cadrages des fonds grain, relevés dans Figma.
+// Écrit à la main (pas généré, contrairement à _grain.scss).
+//
+// UTILISATION (Webflow) : sur le div bg_image[data-grain], ajouter
+//   data-grain-crop="<nom>"  (liste ci-dessous)
+// Sans cadrage, le dégradé couvre le bloc (comme object-fit: cover) et dérive
+// doucement (_grain-motion.scss) : c'est le cas des cartes.
+//
+// figma-crop($a, $tx, $d, $ty) reprend le « imageTransform » Figma du remplissage
+// en mode Crop : [[a, 0, tx], [0, d, ty]]. Le bloc montre la zone de l'image qui
+// va de tx à tx + a en largeur et de ty à ty + d en hauteur (a négatif = miroir).
+// On en déduit la position et la taille du dégradé en % du bloc.
+
+@use "sass:math";
+
+@mixin figma-crop($a, $tx, $d, $ty) {
+  @if $a < 0 {
+    --grain-left: #{math.percentage(math.div(1 - $tx, $a))};
+    --grain-w: #{math.percentage(math.div(-1, $a))};
+    --grain-flip: y 180deg;
+  } @else {
+    --grain-left: #{math.percentage(math.div(-$tx, $a))};
+    --grain-w: #{math.percentage(math.div(1, $a))};
+    --grain-flip: none;
+  }
+  --grain-top: #{math.percentage(math.div(-$ty, $d))};
+  --grain-h: #{math.percentage(math.div(1, $d))};
+  --grain-shift: 0 0;
+}
+
+// Accueil et À propos — « Our credentials » (light B)
+[data-grain-crop="credentials"] {
+  @include figma-crop(1, 0, 0.14, 0.43);
+}
+
+// Footer avec CTA (dark A) — le balayage lumineux est dans _grain-motion.scss
+[data-grain-crop="footer"] {
+  @include figma-crop(1, 0, 0.3065, 0.6467);
+}
+
+// Footer compact, sans CTA (Contact, pages légales) : repéré par l'absence du
+// bloc [data-footer-cta] (prop « Show CTA » du composant Footer décochée)
+// (desktop et tablette ; en mobile, le cadrage footer ci-dessous s'applique)
+@media (min-width: 768px) {
+  [data-grain-crop="footer"]:not(:has(~ * [data-footer-cta])) {
+    @include figma-crop(1, 0, 0.1709, 0.74);
+  }
+}
+
+// Image entière étirée au bloc (dark A / light B) : grandes sections
+// « Sourcing and traceability », « Why YD Pharma », « What we offer »
+[data-grain-crop="fill"] {
+  @include figma-crop(1, 0, 0.9712, 0.0144);
+}
+
+// À propos — « Our history » (dark A)
+[data-grain-crop="history"] {
+  @include figma-crop(1, 0, 0.3, 0.66);
+}
+
+// Hero sombre — Healthcare Professionals
+[data-grain-crop="hero"] {
+  @include figma-crop(1, 0, 0.319, 0.681);
+}
+
+// Hero sombre en miroir — Media, Contact, pages légales, article
+[data-grain-crop="hero-flip"] {
+  @include figma-crop(-1, 1, 0.3, 0.7);
+}
+
+// Bandeau light B — « Product Information » (Healthcare Professionals)
+[data-grain-crop="band"] {
+  @include figma-crop(1, 0, 0.12, 0.43);
+}
+
+// Bandeau light B — « Another question? » (Media)
+[data-grain-crop="question"] {
+  @include figma-crop(1, 0, 0.11, 0.5);
+}
+
+// Product Information — « Certificates of analysis » (light B)
+[data-grain-crop="certificates"] {
+  @include figma-crop(0.7, 0.3, 0.17, 0.4);
+}
+
+// Mobile : cadrages des maquettes 374 px
+@media (max-width: 767px) {
+  [data-grain-crop="credentials"] {
+    @include figma-crop(0.55, 0.2, 0.6193, 0.36);
+  }
+  // Footer mobile : le bloc CTA de la maquette (374 × 416) porte le dégradé
+  // (250 % de large, décalé) ; en dessous, le footer prolonge la couleur du bas
+  // de l'image. Valeurs en cqw pour garder le cadrage quelle que soit la hauteur.
+  [data-grain-crop="footer"] {
+    --grain-left: -75%;
+    --grain-top: -215.8cqw;
+    --grain-w: 250%;
+    --grain-h: 327.3cqw;
+    --grain-shift: 0 0;
+    background-color: #030a22;
+  }
+  [data-grain-crop="hero"] {
+    @include figma-crop(0.4, 0.3, 0.3, 0.66);
+  }
+  [data-grain-crop="hero-flip"] {
+    @include figma-crop(-0.4, 0.8, 0.3, 0.66);
+  }
+  [data-grain-crop="band"],
+  [data-grain-crop="question"] {
+    @include figma-crop(0.5, 0.2, 0.4, 0.25);
+  }
+  [data-grain-crop="certificates"] {
+    @include figma-crop(0.5, 0.2, 0.55, 0.2);
+  }
+}

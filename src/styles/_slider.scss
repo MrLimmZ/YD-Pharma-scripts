@@ -1,0 +1,29 @@
+// src/styles/_slider.scss — piste du slider (components/slider.js) qui déborde
+// jusqu'aux bords de la section, coupée par son overflow hidden (section-box).
+//
+// slider.js mesure l'écart entre le container et la section et le pose en
+// --slider-bleed-left / --slider-bleed-right. La piste s'élargit de cet écart
+// (marges négatives) puis le compense en padding : la 1re carte reste alignée
+// sur le container, les suivantes défilent jusqu'au bord de la section.
+// scroll-padding : l'aimantation (scroll-snap) se cale sur le bord du container.
+// Avant le JS, les variables valent 0 : la piste s'arrête au container.
+
+[data-slider] [data-slider-track] {
+  margin-left: calc(-1 * var(--slider-bleed-left, 0px));
+  margin-right: calc(-1 * var(--slider-bleed-right, 0px));
+  padding-left: var(--slider-bleed-left, 0px);
+  padding-right: var(--slider-bleed-right, 0px);
+  scroll-padding-left: var(--slider-bleed-left, 0px);
+  scroll-padding-right: var(--slider-bleed-right, 0px);
+}
+
+// Drag à la souris (slider.js) : curseur « main », pas de sélection de texte
+@media (hover: hover) and (pointer: fine) {
+  [data-slider-track] {
+    cursor: grab;
+    user-select: none;
+  }
+  [data-slider-track].is-dragging {
+    cursor: grabbing;
+  }
+}

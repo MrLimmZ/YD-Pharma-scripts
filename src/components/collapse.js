@@ -9,6 +9,8 @@
 //                                 (image, voile, pastille… stylés par un combo is-open)
 //
 // La classe is-open posée dans Webflow au chargement est respectée.
+// Les photos des cartes fermées sont décodées à l'avance (img.decode) : à
+// l'ouverture, rien à préparer, le fondu est fluide (voir aussi _collapse.scss).
 // Liste CMS (tous les items identiques) : data-collapse-open-first sur le
 // groupe ouvre le premier item au chargement.
 
@@ -33,6 +35,9 @@ export function initCollapses(root = document) {
     // Relie le déclencheur à son contenu pour les lecteurs d'écran
     if (!content.id) content.id = `collapse-content-${++uid}`;
     trigger.setAttribute("aria-controls", content.id);
+
+    // Photo décodée à l'avance (elle attend son chargement, lazy compris)
+    el.querySelectorAll("img").forEach((img) => img.decode?.().catch(() => {}));
 
     const group = el.closest("[data-collapse-group]");
     setOpen(el, el.classList.contains("is-open"));

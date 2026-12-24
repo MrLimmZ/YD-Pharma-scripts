@@ -33,7 +33,7 @@ webflow/            Code à coller dans Webflow + scripts de site
 
 ## Développement local
 
-`npm run dev` sert les fichiers sur `http://localhost:3000` (CORS ouvert) et
+`npm run dev` sert les fichiers sur `http://localhost:4710` (CORS ouvert) et
 les expose via le tunnel `https://dev.michelaxel.fr`. Sur le staging `.webflow.io`, avec
 `FORCE_PROD = false` dans le head code, la page charge la version locale et se
 recharge à chaque sauvegarde.

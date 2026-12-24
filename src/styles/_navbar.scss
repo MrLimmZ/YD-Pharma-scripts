@@ -19,15 +19,43 @@
   border-bottom: 3px solid var(--_theme---background--accent);
 }
 
+// Navbar fixe (position: fixed dans Webflow) : fond sombre dès qu'on a défilé,
+// pour rester lisible sur les sections claires. La classe .is-scrolled est posée
+// par components/navbar.js. Le fond est sur ::after et pas sur la navbar :
+// un backdrop-filter sur la navbar enfermerait le menu mobile plein écran.
+.navbar_component::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: var(--_size---layout--section-radius);
+  background-color: rgba(0, 14, 50, 0.72);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 300ms ease;
+}
+
+.navbar_component.is-scrolled::after {
+  opacity: 1;
+}
+
 // Menus déroulants desktop (Figma « Global/Menu dropdown »).
 // Structure native dans le Designer : .navbar_item[data-dropdown] > lien + .navbar_dropdown.
-// Le panneau est caché par sa classe Webflow ; il s'ouvre au survol et au focus clavier.
+// Le panneau est centré sous son lien dans Webflow (left 50 % + translate -50 %).
+// --dropdown-shift (posé par components/navbar.js) le décale juste assez pour
+// qu'il ne sorte pas de l'écran.
 // Aperçu dans le Designer : ajouter le combo « is-open » sur .navbar_dropdown.
+.navbar_dropdown {
+  translate: var(--dropdown-shift, 0px) 0;
+}
+
 [data-dropdown]:hover > .navbar_dropdown,
 [data-dropdown]:focus-within > .navbar_dropdown {
   opacity: 1;
   visibility: visible;
-  transform: none;
+  transform: translate3d(-50%, 0, 0);
 }
 
 // Voile qui assombrit la page pendant qu'un menu est ouvert (surface/veil du Figma).
@@ -48,6 +76,68 @@
   opacity: 1;
 }
 
+// Cartes du méga menu : au repos, photo + titre seulement ; au survol (ou focus
+// clavier), le sous-titre se déplie en fondu et la photo zoome, au même rythme (750 ms).
+// La carte garde une hauteur fixe (celle de la plus haute carte, 272 px) : la
+// photo s'étire au repos et se rétrécit pour laisser la place au sous-titre,
+// le panneau ne change donc jamais de taille.
+// Le corps de la carte passe au-dessus de la photo (même fond que la carte)
+// pour cacher la partie zoomée qui déborderait vers le bas.
+@media (min-width: 992px) and (hover: hover) and (pointer: fine) {
+  .navbar_dropdown-card {
+    height: 17rem;
+  }
+
+  .navbar_dropdown-image {
+    flex: 1 1 0;
+    height: auto;
+    min-height: 0;
+    object-fit: cover;
+    transform: scale(1);
+    transition: transform 750ms cubic-bezier(0.25, 1, 0.5, 1); // même rythme que le sous-titre
+  }
+
+  .navbar_dropdown-body {
+    position: relative;
+    z-index: 1;
+    background-color: inherit;
+  }
+
+  .navbar_dropdown-text {
+    max-height: 0;
+    margin-top: -0.5rem; // annule l'espace (gap 8 px) au-dessus du texte replié
+    opacity: 0;
+    translate: 0 0.375rem;
+    overflow: hidden;
+    transition:
+      max-height 750ms cubic-bezier(0.25, 1, 0.5, 1),
+      margin-top 750ms cubic-bezier(0.25, 1, 0.5, 1),
+      opacity 500ms ease,
+      translate 750ms cubic-bezier(0.25, 1, 0.5, 1);
+  }
+
+  .navbar_dropdown-card:hover,
+  .navbar_dropdown-card:focus-visible {
+    .navbar_dropdown-image {
+      transform: scale(1.06);
+    }
+    .navbar_dropdown-text {
+      max-height: 4em;
+      margin-top: 0;
+      opacity: 1;
+      translate: 0 0;
+      transition-delay: 0ms, 0ms, 120ms, 0ms;
+    }
+  }
+}
+
+@media (min-width: 992px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: reduce) {
+  .navbar_dropdown-image,
+  .navbar_dropdown-text {
+    transition: none;
+  }
+}
+
 // Petits écrans desktop (992–1279 px) : le menu complet ne tient pas avec le sélecteur
 // de langue. On le masque ici (il reste dans le menu mobile et le footer).
 // Webflow n'a pas de breakpoint à 1280 sur ce site, d'où la règle dans le code.
@@ -59,7 +149,8 @@
 
 @media (prefers-reduced-motion: reduce) {
   .navbar_dropdown,
-  .navbar_component::before {
+  .navbar_component::before,
+  .navbar_component::after {
     transition: none;
   }
 }

@@ -14,12 +14,19 @@ import { initToc } from "./content/toc.js";
 import { initLegalToc } from "./content/legal-toc.js";
 import { initCollapses } from "./components/collapse.js";
 import { initMobileMenu } from "./components/mobile-menu.js";
+import { initNavbar } from "./components/navbar.js";
 import { initHcpCountries } from "./components/hcp-countries.js";
 import { initSliders } from "./components/slider.js";
 import { initTabs } from "./components/tabs.js";
 import { initCopyLinks } from "./components/copy-link.js";
 import { initContactForms } from "./components/contact-form.js";
 import { initCookieSettings } from "./components/cookie-settings.js";
+import { initTilts } from "./components/tilt.js";
+import { initHoverZooms } from "./components/hover-zoom.js";
+import { initFlexHovers } from "./components/flex-hover.js";
+import { initReveals } from "./animations/reveal.js";
+import { initCountUps } from "./animations/count-up.js";
+import { initParallax } from "./animations/parallax.js";
 
 onReady(() => {
   initCore();
@@ -27,12 +34,19 @@ onReady(() => {
   initLegalToc();
   initCollapses();
   initMobileMenu();
+  initNavbar();
   initHcpCountries();
   initSliders();
   initTabs();
   initCopyLinks();
   initContactForms();
   initCookieSettings();
+  initTilts();
+  initHoverZooms();
+  initFlexHovers();
+  initReveals();
+  initCountUps(); // après initReveals : se cale sur l'apparition des chiffres
+  initParallax();
 });
 
 console.log(`%c[YD Pharma] main.js — build ${__BUILD_DATE__}`, "color:#7dd3fc");

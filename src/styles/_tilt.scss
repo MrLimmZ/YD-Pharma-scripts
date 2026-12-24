@@ -1,0 +1,52 @@
+// src/styles/_tilt.scss — tilt 3D piloté par components/tilt.js
+// (variables --tilt-x, --tilt-y en degrés, --tilt-hover de 0 à 1).
+
+// Élément incliné : suit la souris (inclinaison, déplacement optionnel)
+// et rétrécit un peu au survol. --tilt-persp dépend de sa taille (tilt.js).
+.is-tilt-item {
+  transform: perspective(var(--tilt-persp, 1000px))
+    translate3d(var(--tilt-shift-x, 0px), var(--tilt-shift-y, 0px), 0)
+    rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg))
+    scale(calc(1 - 0.03 * var(--tilt-hover, 0)));
+  will-change: transform;
+}
+
+// Fond grain de la zone : rétrécit lui aussi, lentement (essai).
+// Propriété scale séparée : elle s'ajoute au transform de la dérive
+// (_grain-motion.scss) sans l'interrompre.
+@media (hover: hover) and (pointer: fine) {
+  [data-tilt] [data-grain]::before {
+    transition: scale 2s cubic-bezier(0.33, 0, 0.2, 1);
+  }
+  [data-tilt]:hover [data-grain]::before {
+    scale: 0.95;
+  }
+
+  // Image ou vidéo de fond (tuiles photo) : à peine zoomée au repos,
+  // elle dézoome au survol, lentement. transform ici, la propriété scale
+  // sert à l'apparition (_reveal.scss) : les deux s'additionnent.
+  [data-tilt] > img,
+  [data-tilt] > video {
+    transform: scale(1.025);
+    transition:
+      transform 2s cubic-bezier(0.33, 0, 0.2, 1),
+      scale 2.4s cubic-bezier(0.25, 1, 0.5, 1);
+  }
+  [data-tilt]:hover > img,
+  [data-tilt]:hover > video {
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .is-tilt-item {
+    transform: none;
+  }
+  [data-tilt]:hover [data-grain]::before {
+    scale: none;
+  }
+  [data-tilt] > img,
+  [data-tilt] > video {
+    transform: none;
+  }
+}

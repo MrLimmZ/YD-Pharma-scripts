@@ -1,0 +1,45 @@
+// Carte du sélecteur de pays, page HCP (src/components/hcp-countries.js)
+$ease: cubic-bezier(0.25, 1, 0.5, 1);
+
+// Panneau ou repère masqué par le JS (la classe Webflow impose display: flex)
+[data-hcp-countries] [hidden] {
+  display: none !important;
+}
+
+// La scène (carte + repères) zoome et se décale vers le pays montré.
+// Transitions seulement une fois la carte prête (.is-ready) : pas d'animation
+// au chargement.
+[data-hcp-map-stage] {
+  transform-origin: 0 0;
+  will-change: transform;
+
+  &.is-ready {
+    transition: transform 1100ms $ease;
+  }
+
+  &.is-ready [data-hcp-country-pin] {
+    transition: scale 1100ms $ease;
+  }
+
+  // Points des pays (SVG inséré par le JS) : gris, bleus pour le pays montré
+  .is-map-country {
+    fill: #000e32;
+    fill-opacity: 0.16;
+    transition:
+      fill 500ms ease,
+      fill-opacity 500ms ease;
+  }
+
+  .is-map-country.is-active {
+    fill: #4b93ff;
+    fill-opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-hcp-map-stage],
+  [data-hcp-map-stage] [data-hcp-country-pin],
+  [data-hcp-map-stage] .is-map-country {
+    transition: none;
+  }
+}

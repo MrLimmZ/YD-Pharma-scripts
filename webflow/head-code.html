@@ -5,16 +5,18 @@
   - Production : lit version.json sur GitHub (sans cache) puis charge
     jsDelivr @<version> : nouvelle adresse à chaque deploy, jamais d'ancien
     fichier en cache. Repli sur @main si version.json ne répond pas.
-  - Staging (*.webflow.io) avec FORCE_PROD = false : essaie le serveur local
-    puis le tunnel (npm run dev), avec rechargement automatique.
+  - Staging (*.webflow.io) avec FORCE_PROD = false : interroge en même temps
+    le serveur local et le tunnel (npm run dev), avec rechargement automatique.
 -->
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://raw.githubusercontent.com" crossorigin>
 <script>
   (function () {
     const FORCE_PROD = false;
 
     const REPO = 'MrLimmZ/YD-Pharma-scripts';
     const PROJECT = 'ydpharma'; // « name » du package.json
-    const DEV_ORIGINS = ['http://localhost:3000', 'https://dev.michelaxel.fr'];
+    const DEV_ORIGINS = ['http://localhost:4710', 'https://dev.michelaxel.fr'];
     const VERSION_URL = 'https://raw.githubusercontent.com/' + REPO + '/main/version.json';
     const CDN = 'https://cdn.jsdelivr.net/gh/' + REPO + '@';
 
@@ -31,19 +33,28 @@
         .finally(function () { clearTimeout(timer); });
     }
 
-    async function findDevOrigin() {
-      if (FORCE_PROD || !isStaging) return null;
-      for (const origin of DEV_ORIGINS) {
-        try {
-          // Le serveur de dev doit être celui de CE projet (le tunnel sert
-          // aussi les autres clients) : on compare le nom de son package.json
-          const r = await fetch(origin + '/package.json', { cache: 'no-store' });
-          const pkg = r.ok ? await r.json() : null;
+    // Interroge un serveur de dev : répond son adresse si c'est bien CE projet
+    // (le tunnel sert aussi les autres clients), sinon échoue. Abandon après
+    // 1 s pour ne jamais bloquer la page.
+    function probeDev(origin) {
+      const ctrl = new AbortController();
+      const timer = setTimeout(function () { ctrl.abort(); }, 1000);
+      return fetch(origin + '/package.json', { cache: 'no-store', signal: ctrl.signal })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (pkg) {
           if (pkg && pkg.name === PROJECT) return origin;
           console.warn('[YD Pharma] Serveur de dev ignoré (' + origin + ') : projet ' + (pkg && pkg.name));
-        } catch (e) {}
-      }
-      return null;
+          throw new Error('autre projet');
+        })
+        .finally(function () { clearTimeout(timer); });
+    }
+
+    // Tous les serveurs de dev sont interrogés EN MÊME TEMPS : le premier qui
+    // répond gagne (le local en quelques ms, sinon le tunnel). Avant, on les
+    // essayait l'un après l'autre et chaque échec retardait le JS.
+    function findDevOrigin() {
+      if (FORCE_PROD || !isStaging) return Promise.resolve(null);
+      return Promise.any(DEV_ORIGINS.map(probeDev)).catch(function () { return null; });
     }
 
     window.__ydpharma = (async function () {
@@ -59,6 +70,12 @@
       link.href = o.base + '/main.css';
       document.head.appendChild(link);
       console.log('[YD Pharma] CSS :', link.href);
+      // Télécharge main.js tout de suite : le footer l'exécutera sans attendre
+      const preload = document.createElement('link');
+      preload.rel = 'preload';
+      preload.as = 'script';
+      preload.href = o.base + '/main.js';
+      document.head.appendChild(preload);
       if (o.dev) {
         try {
           new EventSource(o.base + '/esbuild').addEventListener('change', function () {
